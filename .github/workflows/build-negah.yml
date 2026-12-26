@@ -21,11 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install PyInstaller and pywebview
-        run: python -m pip install --upgrade pyinstaller pywebview
-      - name: Build NEGAH.exe (window app, single file)
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pyinstaller
+      - name: Build NEGAH.exe (browser app, single file)
         working-directory: src
-        run: python -m PyInstaller --noconfirm --onefile --windowed --name NEGAH --add-data "index.html;." --add-data "help;help" --add-data "assets;assets" --exclude-module cryptography desktop.py
+        run: python -m PyInstaller --noconfirm --onefile --name NEGAH --add-data "index.html;." --add-data "discharge.html;." --add-data "help;help" --add-data "assets;assets" --exclude-module cryptography tempapp.py
       - uses: actions/upload-artifact@v4
         with:
           name: NEGAH-exe
@@ -36,4 +36,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "negah-test-${{ github.run_number }}"
-          gh release create $tag src/dist/NEGAH.exe --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "NEGAH test build $tag (no installer, no licence)" --notes "Test build without seller keys. Run NEGAH.exe directly."
+          gh release create $tag src/dist/NEGAH.exe --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "NEGAH test build $tag (no installer, no licence)" --notes "Browser version: double-click NEGAH.exe, it opens in the default browser. No installation. Test build without seller keys."
